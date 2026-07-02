@@ -1,0 +1,82 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>PassaFácil</title>
+
+    <link rel="stylesheet" href="style.css">
+
+    <!-- Biblioteca para gerar QR Code -->
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/qrcodejs/1.0.0/qrcode.min.js"></script>
+</head>
+<body>
+
+<header>
+    <h1>🚦 PassaFácil</h1>
+    <p>Cadastro para utilização do Semáforo Inteligente</p>
+</header>
+
+<div class="container">
+
+    <h2>Cadastro</h2>
+
+    <form id="cadastro">
+
+        <label for="nome">Nome Completo</label>
+        <input type="text" id="nome" required>
+
+        <label for="cpf">CPF</label>
+        <input type="text" id="cpf" required>
+        
+
+        <label for="cidade">Cidade</label>
+        <select id="cidade" required>
+            <option value="">Selecione</option>
+            <option>Guarapuava</option>
+            <option>Curitiba</option>
+            <option>Cascavel</option>
+            <option>Ponta Grossa</option>
+            <option>Campo Mourão</option>
+        </select>
+
+        <label for="categoria">Categoria</label>
+        <select id="categoria">
+            <option>Idoso</option>
+            <option>Gestante</option>
+            <option>Pessoa com Deficiência</option>
+        </select>
+
+        <button type="submit">Gerar Meu Cartão</button>
+
+    </form>
+
+    <div id="resultado" style="display:none;">
+
+        <h2>Seu Cartão Digital</h2>
+
+        <p><strong>Nome:</strong> <span id="rNome"></span></p>
+
+        <p><strong>Cidade:</strong> <span id="rCidade"></span></p>
+
+        <p><strong>Categoria:</strong> <span id="rCategoria"></span></p>
+
+        <div id="docs"></div>
+
+        <div id="retirada"></div>
+
+        <div id="qrcode"></div>
+
+    </div>
+
+</div>
+
+<footer>
+    PassaFácil © 2026
+</footer>
+
+<!-- O script deve ser carregado no final da página -->
+<script src="script.js"></script>
+
+</body>
+</html>
