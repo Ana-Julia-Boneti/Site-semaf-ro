@@ -77,6 +77,226 @@
 
 <!-- O script deve ser carregado no final da página -->
 <script src="script.js"></script>
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<title>Carteira - Semáforo Inteligente</title>
+
+<style>
+body{
+    font-family: Arial, sans-serif;
+    background:#ececec;
+    display:flex;
+    justify-content:center;
+    align-items:center;
+    flex-direction:column;
+    padding:30px;
+}
+
+.formulario{
+    background:white;
+    padding:20px;
+    border-radius:10px;
+    width:350px;
+    box-shadow:0 0 10px rgba(0,0,0,.2);
+    margin-bottom:30px;
+}
+
+input, select{
+    width:100%;
+    padding:10px;
+    margin:8px 0;
+    border-radius:5px;
+    border:1px solid #bbb;
+}
+
+button{
+    width:100%;
+    padding:12px;
+    border:none;
+    background:#0a8f3d;
+    color:white;
+    font-size:16px;
+    border-radius:5px;
+    cursor:pointer;
+}
+
+button:hover{
+    background:#067431;
+}
+
+#carteira{
+    display:none;
+    width:500px;
+    height:290px;
+    background:linear-gradient(135deg,#009245,#00b140);
+    border-radius:15px;
+    color:white;
+    padding:20px;
+    box-shadow:0 5px 20px rgba(0,0,0,.3);
+    position:relative;
+}
+
+.titulo{
+    font-size:22px;
+    font-weight:bold;
+}
+
+.subtitulo{
+    font-size:13px;
+    opacity:.9;
+}
+
+.foto{
+    width:90px;
+    height:110px;
+    background:white;
+    border-radius:8px;
+    position:absolute;
+    top:70px;
+    right:20px;
+    overflow:hidden;
+}
+
+.foto img{
+    width:100%;
+    height:100%;
+    object-fit:cover;
+}
+
+.info{
+    margin-top:25px;
+    line-height:1.8;
+}
+
+.info b{
+    display:inline-block;
+    width:140px;
+}
+
+.rodape{
+    position:absolute;
+    bottom:15px;
+    left:20px;
+    font-size:12px;
+}
+
+.qrcode{
+    position:absolute;
+    bottom:15px;
+    right:20px;
+}
+</style>
+
+</head>
+<body>
+
+<div class="formulario">
+
+<h2>Cadastro</h2>
+
+<input type="text" id="nome" placeholder="Nome completo">
+
+<input type="text" id="cpf" placeholder="CPF">
+
+<input type="text" id="cidade" placeholder="Cidade">
+
+<select id="categoria">
+<option>Gestante</option>
+<option>Idoso</option>
+<option>Pessoa com Deficiência</option>
+<option>Mobilidade Reduzida</option>
+<option>Autista</option>
+<option>Outro</option>
+</select>
+
+<input type="file" id="foto" accept="image/*">
+
+<button onclick="gerarCarteira()">
+Gerar Carteirinha
+</button>
+
+</div>
+
+<div id="carteira">
+
+<div class="titulo">
+SEMÁFORO INTELIGENTE
+</div>
+
+<div class="subtitulo">
+Carteira de Identificação
+</div>
+
+<div class="foto">
+<img id="imgFoto">
+</div>
+
+<div class="info">
+
+<div><b>Nome:</b> <span id="cNome"></span></div>
+
+<div><b>CPF:</b> <span id="cCpf"></span></div>
+
+<div><b>Cidade:</b> <span id="cCidade"></span></div>
+
+<div><b>Categoria:</b> <span id="cCategoria"></span></div>
+
+<div><b>Emissão:</b> <span id="cData"></span></div>
+
+</div>
+
+<div class="rodape">
+Sistema Inteligente de Prioridade em Semáforos
+</div>
+
+<div class="qrcode">
+<img src="https://api.qrserver.com/v1/create-qr-code/?size=80x80&data=SemaforoInteligente">
+</div>
+
+</div>
+
+<script>
+
+function gerarCarteira(){
+
+document.getElementById("cNome").textContent =
+document.getElementById("nome").value;
+
+document.getElementById("cCpf").textContent =
+document.getElementById("cpf").value;
+
+document.getElementById("cCidade").textContent =
+document.getElementById("cidade").value;
+
+document.getElementById("cCategoria").textContent =
+document.getElementById("categoria").value;
+
+document.getElementById("cData").textContent =
+new Date().toLocaleDateString('pt-BR');
+
+const arquivo=document.getElementById("foto").files[0];
+
+if(arquivo){
+
+const leitor=new FileReader();
+
+leitor.onload=function(e){
+document.getElementById("imgFoto").src=e.target.result;
+}
+
+leitor.readAsDataURL(arquivo);
+
+}
+
+document.getElementById("carteira").style.display="block";
+
+}
+
+</script>
+
+
 
 </body>
 </html>
